@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'recipe_providers.dart';
 
@@ -32,6 +33,11 @@ class RecipeDetailScreen extends ConsumerWidget {
               Text('Steps', style: Theme.of(context).textTheme.titleMedium),
               for (var i = 0; i < recipe.steps.length; i++)
                 Text('${i + 1}. ${recipe.steps[i]}'),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: () => context.go('/recipe/$id/cook'),
+                child: const Text('Start cooking'),
+              ),
             ],
           );
         },
